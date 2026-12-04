@@ -2,6 +2,14 @@
 
 Aplikacja dla Windows x64 przetwarza mikrofon na żywo. Wybierz urządzenie wejściowe i wyjście, a potem kliknij **Uruchom mikrofon**. Filtr, jego intensywność i oba wzmocnienia możesz zmieniać w trakcie rozmowy. Odsłuch uruchomisz osobno na słuchawkach.
 
+## Szybki start (Windows x64)
+
+1. Otwórz zakładkę [Actions](https://github.com/TTCenjoyer/mikrofonator-3000/actions/workflows/build-windows.yml), wybierz ostatni zakończony pomyślnie przebieg i pobierz artefakt **FiltrMikrofonu-win-x64**. Jeśli nie ma jeszcze przebiegu, wybierz **Run workflow**.
+2. Rozpakuj pobrany plik ZIP i uruchom `FiltrMikrofonu.exe`. Pakiet zawiera .NET; nie trzeba instalować SDK ani środowiska uruchomieniowego.
+3. Wybierz mikrofon i wyjście audio w aplikacji, po czym kliknij **Uruchom mikrofon**. Aby używać programu w Discordzie, wykonaj poniższe kroki z VB-CABLE.
+
+Program wymaga Windows x64. Źródła sterownika w katalogu `Driver` są prototypem i nie trzeba ich instalować, aby uruchomić EXE z VB-CABLE.
+
 ## Discord i inne komunikatory
 
 1. W aplikacji wybierz fizyczny mikrofon oraz **CABLE Input (VB-Audio Virtual Cable)** jako wyjście.
