@@ -2,6 +2,16 @@
 
 Aplikacja dla Windows x64 przetwarza mikrofon na żywo. Wybierz urządzenie wejściowe i wyjście, a potem kliknij **Uruchom mikrofon**. Filtr, jego intensywność i oba wzmocnienia możesz zmieniać w trakcie rozmowy. Odsłuch uruchomisz osobno na słuchawkach.
 
+## Linux (PipeWire/PulseAudio)
+
+Wersja linuksowa działa w terminalu i korzysta z tego samego silnika filtrów oraz sześciu głównych presetów. Wymaga narzędzi `pactl`, `parec` i `pacat` (`pulseaudio-utils` na Fedorze). Interfejs WPF, regulacja suwaków, AEC i ustawienia Normal usage pozostają dostępne tylko w wersji Windows.
+
+1. Pobierz artefakt **MikrofonatorLinux-x64** z [Actions](https://github.com/TTCenjoyer/mikrofonator-3000/actions/workflows/build-linux.yml) i rozpakuj. W katalogu z plikami uruchom `chmod +x MikrofonatorLinux start.sh`, a potem `./start.sh`.
+2. Program pobiera dźwięk z domyślnego mikrofonu. W Discordzie lub innym komunikatorze wybierz jako wejście **Monitor of Mikrofonator_3000**. W terminalu wpisuj `czysty`, `studio`, `telefon`, `megafon`, `alastor` lub `anonim`, aby zmieniać preset. `quit` lub Ctrl+C kończy działanie.
+3. Aby wybrać inne wejście, uruchom `./start.sh --list-devices`, skopiuj nazwę źródła z drugiej kolumny i użyj `./start.sh --source NAZWA`.
+
+Program tworzy wirtualny mikrofon podczas pracy i usuwa go po zakończeniu. Pakiet zawiera .NET; SDK nie jest potrzebne. Budowanie ze źródeł: `dotnet run --project Linux/MikrofonatorLinux.csproj -c Release`.
+
 ## Szybki start (Windows x64)
 
 1. Otwórz zakładkę [Actions](https://github.com/TTCenjoyer/mikrofonator-3000/actions/workflows/build-windows.yml), wybierz ostatni zakończony pomyślnie przebieg i pobierz artefakt **FiltrMikrofonu-win-x64**. Jeśli nie ma jeszcze przebiegu, wybierz **Run workflow**.
