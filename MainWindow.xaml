@@ -147,19 +147,6 @@
                         </Grid>
                     </Border>
                     <Border Style="{StaticResource Panel}" Padding="20,16" Margin="0,14,0,0">
-                        <Border.Resources>
-                            <Style x:Key="EffectValue" TargetType="TextBlock">
-                                <Setter Property="HorizontalAlignment" Value="Right" />
-                                <Setter Property="FontWeight" Value="SemiBold" />
-                                <Setter Property="FontSize" Value="12" />
-                                <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
-                            </Style>
-                            <Style x:Key="EffectTitle" TargetType="TextBlock">
-                                <Setter Property="VerticalAlignment" Value="Center" />
-                                <Setter Property="FontWeight" Value="SemiBold" />
-                                <Setter Property="FontSize" Value="14" />
-                            </Style>
-                        </Border.Resources>
                         <StackPanel>
                             <Expander Header="Bramka i redukcja szumów" IsExpanded="True" Foreground="{StaticResource InkBrush}" Margin="0,0,0,18">
                                 <Grid Margin="0,12,0,0">

@@ -21,7 +21,7 @@ public partial class MainWindow
 
     private JsonObject RemoteState() => new()
     {
-        ["ok"] = true, ["version"] = "1.20", ["running"] = session is not null,
+        ["ok"] = true, ["version"] = "1.20.1", ["running"] = session is not null,
         ["requested"] = microphoneRequested, ["busy"] = busy, ["recovering"] = recovering,
         ["preset"] = FilterBox.SelectedValue is VoiceFilter p ? p.ToString() : "",
         ["monitor"] = MonitorToggle.IsChecked == true,

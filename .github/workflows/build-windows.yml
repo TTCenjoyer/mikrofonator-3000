@@ -15,6 +15,8 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Test compiled application startup and filter window resources
+        run: dotnet run --project Tests/StartupRegression -c Release
       - name: Test saved presets
         run: dotnet run --project Tests/PresetRegression/PresetRegression.csproj -c Release
       - name: Test Stream Deck integration without audio devices
