@@ -163,3 +163,15 @@ Dodatkowo zapis ustawień aplikacji zachowuje teraz przełączniki preverb i ods
 Wtyczka **Mikrofonator 3000** dodaje przyciski do uruchamiania i zatrzymywania mikrofonu, wyboru głównych i zapisanych presetów filtrów, przełączania efektów i odsłuchu oraz regulacji głośności. Stan przycisków podąża za aplikacją. Załadowanie profilu lub ponowne połączenie nie zmienia stanu mikrofonu.
 
 Instrukcja, instalacja i budowanie: [StreamDeck/README.md](StreamDeck/README.md). Pakiet `.streamDeckPlugin` można pobrać z artefaktu **Mikrofonator-StreamDeck** w Windows Actions. Po aktualizacji zamknij starszą aplikację i uruchom 1.19; wtyczka wymaga jej lokalnego interfejsu sterowania.
+
+
+## Anty-echo — odejmowanie dźwięku komputera (1.20)
+
+W panelu filtrów otwórz **Anty-echo** i włącz przełącznik. Wybierz wyjście, przez które słyszysz Discorda, grę lub inne dźwięki komputera. Reguluj **Siłę odejmowania** (0–100%) i **Opóźnienie odniesienia** (0–1000 ms, również pole do dokładnego wpisania wartości). Ustawienia działają podczas rozmowy i można zapisywać je jako presety tego filtra oraz w Normal usage. W Stream Deck wybierz filtr **Anty-echo — dźwięk komputera**.
+
+Filtr adaptacyjnie dopasowuje opóźnienie i charakterystykę dźwięku wracającego do mikrofonu, a następnie odejmuje jego oszacowaną kopię. Nie odwraca całego dźwięku komputera. To redukcja echa/przesłuchu; przesterowania powstałego już w mikrofonie nie można w ten sposób odtworzyć. Wyjściowy limiter aplikacji nadal chroni przed przekroczeniem poziomu na końcu toru.
+
+
+Pomiar impulsowy przy 48 kHz: stała zwłoka toru DSP wynosi **2464 próbki = 51,333 ms** bez preverb (10 ms bufora AEC, 20 ms wyrównania RNNoise, 10,667 ms bufora redukcji szumów i 10,667 ms liniowego EQ). Bufory są zachowane również przy wyłączonych efektach. Preverb 1100 ms zwiększa opóźnienie bezpośredniego głosu do 1151,333 ms. Kolejka odtwarzania ma cel 28 ms, dodatkowo działają bufory WASAPI i urządzeń; nie jest to pomiar całkowitego opóźnienia sprzętowego. Powtórzenie pomiaru bez otwierania urządzeń: `dotnet run --project Tests/AudioRegression -c Release -- --latency`.
+
+Opóźnienie anty-echo wyrównuje dźwięk odtwarzany z jego powrotem do mikrofonu i działa przed resztą filtrów. Nie należy automatycznie wpisywać do niego 51,333 ms opóźnienia DSP. Z samym wyłączonym AEC redukcja szumów nie usuwa rozmówcy z głośników.

@@ -21,7 +21,7 @@ public partial class MainWindow
 
     private JsonObject RemoteState() => new()
     {
-        ["ok"] = true, ["version"] = "1.19", ["running"] = session is not null,
+        ["ok"] = true, ["version"] = "1.20", ["running"] = session is not null,
         ["requested"] = microphoneRequested, ["busy"] = busy, ["recovering"] = recovering,
         ["preset"] = FilterBox.SelectedValue is VoiceFilter p ? p.ToString() : "",
         ["monitor"] = MonitorToggle.IsChecked == true,
@@ -46,7 +46,7 @@ public partial class MainWindow
                 catalog["presets"] = new JsonArray(Filters.Select(p => (JsonNode)new JsonObject
                     { ["id"] = p.Id.ToString(), ["name"] = p.Title }).ToArray());
                 var libraries = new JsonObject();
-                foreach (string key in RemoteEffects.Keys.Where(k => k != "Aec"))
+                foreach (string key in RemoteEffects.Keys)
                 {
                     var choices = VoicePresets.Names.Where(p => VoicePresets.Uses(key, VoicePresets.Settings(p.Id)))
                         .Select(p => (JsonNode)new JsonObject { ["id"] = "factory:" + p.Id, ["name"] = p.Name + " (fabryczny)" })
@@ -75,7 +75,7 @@ public partial class MainWindow
                 if (!RemoteEffects.TryGetValue(id, out var toggle)) throw new ArgumentException("Nieznany filtr.");
                 toggle.IsChecked = RemoteEnabled(mode, toggle.IsChecked == true); break;
             case "filterPreset":
-                if (!RemoteEffects.TryGetValue(id, out var effect) || id == "Aec") throw new ArgumentException("Nieznany filtr.");
+                if (!RemoteEffects.TryGetValue(id, out var effect)) throw new ArgumentException("Nieznany filtr.");
                 string name = request["preset"]?.GetValue<string>() ?? "";
                 FilterPreset? selected = null;
                 if (name.StartsWith("saved:", StringComparison.Ordinal)) selected = filterPresetStore.Get(id, name[6..]);

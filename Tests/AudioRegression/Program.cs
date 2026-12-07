@@ -1,4 +1,5 @@
 using FiltrMikrofonu.Audio;
+if(args.Contains("--latency")) { LatencyProbe.Run(); return; }
 if(args.Contains("--reference-smoke"))
 {
     var headphones=AudioDevices.Read().Outputs.First(device=>device.CablePair is null && device.Name.Contains("MAONO AU-AM200",StringComparison.OrdinalIgnoreCase));
@@ -93,33 +94,36 @@ using(var ai=new NeuralNoiseReducer(rate))
 }
 const long epoch=1000000000;
 var referenceBuffer=new PlaybackReferenceBuffer();
-foreach(int echoDelay in new[]{0,20})
+foreach(int echoDelay in new[]{0,20,300,800,1000})
+foreach(float echoStrength in new[]{0f,50,100})
 using(var echo=new EchoCancellationProcessor(rate))
 {
     int total=rate*10;var far=new float[total];var near=new float[total];
+    int acousticLag=rate*(echoDelay<100?30:echoDelay+30)/1000;
     for(int i=0;i<total;i++)
     {
         far[i]=(float)(random.NextDouble()*2-1)*.15f;
         near[i]=i>=rate*7?(float)(.06*Math.Sin(2*Math.PI*177*i/rate)+.03*Math.Sin(2*Math.PI*354*i/rate)):0;
     }
     var frame=new float[480];double residual=0,rawPower=0,nearOut=0,nearPower=0;
-    var aec=new NoiseSettings(EchoCancellationEnabled:true,EchoDelayMs:echoDelay);
+    var aec=new NoiseSettings(EchoCancellationEnabled:true,EchoDelayMs:echoDelay,EchoStrength:echoStrength);
     for(int offset=0;offset<total;offset+=480)
     {
         referenceBuffer.Write(far.AsSpan(offset,480),rate,epoch+(long)(offset*10000000.0/rate));
-        for(int i=0;i<480;i++)frame[i]=(offset+i>=1440?.4f*far[offset+i-1440]:0)+near[offset+i];
+        for(int i=0;i<480;i++)frame[i]=(offset+i>=acousticLag?.4f*far[offset+i-acousticLag]:0)+near[offset+i];
         echo.Process(frame,epoch+(long)(offset*10000000.0/rate),aec,referenceBuffer);
         for(int i=0;i<480;i++)
         {
             if(!float.IsFinite(frame[i]))throw new Exception("AEC produced nonfinite audio");
-            if(offset>=rate*5 && offset<rate*7){residual+=frame[i]*frame[i];float raw=.4f*far[offset+i-1920];rawPower+=raw*raw;}
+            if(offset>=rate*5 && offset<rate*7){residual+=frame[i]*frame[i];float raw=.4f*far[offset+i-acousticLag-480];rawPower+=raw*raw;}
             if(offset>=rate*8){float own=near[offset+i-480];nearOut+=frame[i]*own;nearPower+=own*own;}
         }
     }
     Check(echo.Failure is null,"bundled echo cancellation library loads and processes frames");
     double echoDb=10*Math.Log10(residual/rawPower);
-    Console.WriteLine($"Synthetic delayed echo (reference offset {echoDelay} ms) residual: {echoDb:0.0} dB; own-voice correlation gain: {nearOut/nearPower:0.00}");
-    Check(echoDb< -15,"AEC attenuates synthetic delayed far-end leakage");
+    Console.WriteLine($"Synthetic delayed echo (reference offset {echoDelay} ms, strength {echoStrength}%) residual: {echoDb:0.0} dB; own-voice correlation gain: {nearOut/nearPower:0.00}");
+    if(echoStrength==100) Check(echoDb< -15,"AEC attenuates synthetic delayed far-end leakage");
+    else Check(Math.Abs(echoDb-20*Math.Log10(1-echoStrength/100))<1.5,"AEC strength controls subtraction of playback leakage");
     Check(nearOut/nearPower>.6,"AEC retains independent near-end voice during double-talk");
 }
 var missing=new float[480];referenceBuffer.Read(missing,rate,epoch+100000000);

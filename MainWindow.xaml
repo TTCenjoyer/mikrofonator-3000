@@ -221,23 +221,6 @@
                                     </StackPanel>
                                 </Grid>
                             </Expander>
-                            <Expander Header="Eliminacja echa rozmowy" IsExpanded="True" Foreground="{StaticResource InkBrush}" Margin="0,0,0,16">
-                                <StackPanel Margin="0,10,0,0">
-                                    <TextBlock Text="Dźwięk ze słuchawek jest odniesieniem do usuwania głosu wracającego do mikrofonu. Wybierz to samo wyjście co w Discordzie." TextWrapping="Wrap" Style="{StaticResource Label}" Margin="0,0,0,10" />
-                                    <Grid>
-                                        <TextBlock Text="Usuwanie echa (AEC)" Style="{StaticResource EffectTitle}" />
-                                        <CheckBox x:Name="AecToggle" Style="{StaticResource MonitorSwitch}" HorizontalAlignment="Right" Checked="Aec_Changed" Unchecked="Aec_Changed" AutomationProperties.Name="Usuwanie echa rozmowy" />
-                                    </Grid>
-                                    <ComboBox x:Name="EchoReferenceBox" Style="{StaticResource DevicePicker}" SelectionChanged="Aec_Changed" Margin="0,10,0,10" AutomationProperties.Name="Słuchawki — odniesienie do eliminacji echa" />
-                                    <Grid>
-                                        <TextBlock Text="Opóźnienie odniesienia" Style="{StaticResource Label}" />
-                                        <TextBlock x:Name="AecDelayValue" Style="{StaticResource EffectValue}" />
-                                    </Grid>
-                                    <Slider x:Name="AecDelaySlider" Minimum="0" Maximum="250" Value="0" Style="{StaticResource LevelSlider}" ValueChanged="Effect_Changed" AutomationProperties.Name="Opóźnienie odniesienia echa" />
-                                    <Button Content="Ustaw jak w moim Discordzie" Click="DiscordNoisePreset_Click" Background="{StaticResource FieldBrush}" Foreground="{StaticResource InkBrush}" BorderBrush="{StaticResource LineBrush}" Padding="10,7" HorizontalAlignment="Left" Margin="0,7,0,0" />
-                                    <TextBlock Text="Profil Własny: AI, usuwanie echa, automatyczna czułość i regulacja głośności. RNNoise i AEC są lokalne; to nie jest silnik Krisp." TextWrapping="Wrap" Style="{StaticResource Label}" FontSize="10" Margin="0,7,0,0" />
-                                </StackPanel>
-                            </Expander>
                             <TextBlock Text="Preverb, reverb i echo" Style="{StaticResource PanelHeading}" Margin="0,0,0,12" />
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -508,10 +491,38 @@
                         <Button Content="Wysokość tonu  ›" Tag="Pitch" Click="OpenFilter_Click" HorizontalContentAlignment="Left" Padding="10,13" Margin="0,0,9,0" Background="{StaticResource FieldBrush}" Foreground="{StaticResource InkBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Cursor="Hand" AutomationProperties.Name="Ustawienia — Wysokość tonu" />
                         <CheckBox x:Name="PitchToggle" Style="{StaticResource MonitorSwitch}" Checked="Effect_Changed" Unchecked="Effect_Changed" AutomationProperties.Name="Wysokość tonu" Grid.Column="1" VerticalAlignment="Center" />
                     </Grid>
+                    <Grid Margin="0,0,0,9">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <Button Content="Anty-echo  ›" Tag="Aec" Click="OpenFilter_Click" HorizontalContentAlignment="Left" Padding="10,13" Margin="0,0,9,0" Background="{StaticResource FieldBrush}" Foreground="{StaticResource InkBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Cursor="Hand" ToolTip="Odejmowanie dźwięku komputera od mikrofonu" AutomationProperties.Name="Ustawienia — Anty-echo" />
+                        <CheckBox x:Name="AecToggle" Style="{StaticResource MonitorSwitch}" Checked="Aec_Changed" Unchecked="Aec_Changed" AutomationProperties.Name="Anty-echo — dźwięk komputera" Grid.Column="1" VerticalAlignment="Center" />
+                    </Grid>
                 </StackPanel>
             </Border>
         </Grid>
         <Grid Visibility="Collapsed" x:Name="FilterPanelStorage">
+            <StackPanel x:Name="AecPanel">
+                <TextBlock Text="Odejmuje od mikrofonu dopasowaną kopię dźwięku komputera. Wybierz wyjście, przez które słyszysz rozmowę lub grę. Filtr ogranicza echo i przesłuch; nie naprawia nagranego już przesterowania." TextWrapping="Wrap" Style="{StaticResource Label}" Margin="0,0,0,10" />
+                <TextBlock Text="Dźwięk komputera — urządzenie odniesienia" Style="{StaticResource Label}" />
+                <ComboBox x:Name="EchoReferenceBox" Style="{StaticResource DevicePicker}" SelectionChanged="Aec_Changed" Margin="0,10,0,10" AutomationProperties.Name="Słuchawki — odniesienie do eliminacji echa" />
+                <Grid>
+                    <TextBlock Text="Opóźnienie powrotu dźwięku" Style="{StaticResource Label}" />
+                    <TextBlock x:Name="AecDelayValue" Style="{StaticResource EffectValue}" />
+                </Grid>
+                <Slider x:Name="AecDelaySlider" Minimum="0" Maximum="1000" Value="0" SmallChange="1" LargeChange="10" TickFrequency="1" IsSnapToTickEnabled="True" Style="{StaticResource LevelSlider}" ValueChanged="Effect_Changed" AutomationProperties.Name="Opóźnienie odniesienia echa" />
+                <StackPanel Orientation="Horizontal" Margin="0,2,0,8">
+                    <TextBox Width="76" Padding="7,4" Text="{Binding ElementName=AecDelaySlider, Path=Value, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat=F0}" Background="{StaticResource FieldBrush}" Foreground="{StaticResource InkBrush}" BorderBrush="{StaticResource LineBrush}" AutomationProperties.Name="Dokładne opóźnienie anty-echo w milisekundach" />
+                    <TextBlock Text="ms (0–1000)" Style="{StaticResource Label}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                </StackPanel>
+                <TextBlock Text="Czas od odtworzenia przez głośniki do złapania przez mikrofon. To osobne ustawienie od opóźnienia filtrów. Wpisz wartość i kliknij poza polem, aby ją zastosować." Style="{StaticResource Label}" TextWrapping="Wrap" FontSize="10" Margin="0,0,0,12" />
+                <Grid>
+                    <TextBlock Text="Siła odejmowania" Style="{StaticResource Label}" />
+                    <TextBlock x:Name="AecStrengthValue" Style="{StaticResource EffectValue}" />
+                </Grid>
+                <Slider x:Name="AecStrengthSlider" Minimum="0" Maximum="100" Value="100" Style="{StaticResource LevelSlider}" ValueChanged="Effect_Changed" AutomationProperties.Name="Siła anty-echo" />
+                <Button Content="Ustaw jak w moim Discordzie" Click="DiscordNoisePreset_Click" Background="{StaticResource FieldBrush}" Foreground="{StaticResource InkBrush}" BorderBrush="{StaticResource LineBrush}" Padding="10,7" HorizontalAlignment="Left" Margin="0,7,0,0" />
+                <TextBlock Text="Profil Własny: AI, usuwanie echa, automatyczna czułość i regulacja głośności. RNNoise i AEC są lokalne; to nie jest silnik Krisp." TextWrapping="Wrap" Style="{StaticResource Label}" FontSize="10" Margin="0,7,0,0" />
+            </StackPanel>
+
             <StackPanel x:Name="EqPanel">
                 <TextBlock Text="Kliknij, aby dodać punkt. Przeciągaj w obu osiach. Prawy klik / Delete usuwa punkt." Style="{StaticResource Label}" TextWrapping="Wrap" FontSize="11" />
                 <ui:EqualizerEditor x:Name="EqEditor" Height="330" Margin="0,8,0,8" />

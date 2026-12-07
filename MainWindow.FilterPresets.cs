@@ -92,7 +92,7 @@ public partial class MainWindow
         "Preverb" => new(Room: GetPreverbSettings(), Time: BeforeTimeSlider.Value, Level: BeforeMixSlider.Value),
         "Reverb" => new(Room: GetReverbSettings()),
         "Echo" => new(Time: EchoTimeSlider.Value, Level: EchoMixSlider.Value),
-        "Gate" or "Denoise" => new(Noise: GetNoiseSettings()),
+        "Gate" or "Denoise" or "Aec" => new(Noise: GetNoiseSettings()),
         _ => new(Manual: GetManualSettings())
     };
 
@@ -131,6 +131,10 @@ public partial class MainWindow
                     NoiseFloorSlider.Value = noise.NoiseFloor; NoiseReductionSlider.Value = noise.Reduction;
                     NoiseModeBox.SelectedIndex=noise.NeuralEnabled?0:1;NeuralStrengthSlider.Value=noise.NeuralStrength;
                     AutomaticVoiceGateToggle.IsChecked=noise.AutomaticVoiceGate;break;
+                case "Aec" when saved.Noise is { } aec:
+                    AecStrengthSlider.Value=aec.EchoStrength; AecDelaySlider.Value=aec.EchoDelayMs;
+                    // Hardware choice belongs to this computer, not a filter preset.
+                    break;
                 default: throw new ArgumentException("Preset nie zawiera ustawień tego filtra.");
             }
             if (saved.Manual is not null)

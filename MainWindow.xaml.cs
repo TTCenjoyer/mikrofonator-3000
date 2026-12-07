@@ -131,6 +131,7 @@ public partial class MainWindow : Window
         AutomaticVoiceGateToggle.IsChecked=noise.AutomaticVoiceGate;
         AecToggle.IsChecked=noise.EchoCancellationEnabled;
         AecDelaySlider.Value=noise.EchoDelayMs;
+        AecStrengthSlider.Value=noise.EchoStrength;
         preferredEchoReference=noise.EchoReferenceDevice;
         if(devices is not null && noise.EchoReferenceDevice is { } echoId)
             EchoReferenceBox.SelectedItem=Find(devices.Outputs,echoId)??EchoReferenceBox.SelectedItem;
@@ -357,6 +358,7 @@ public partial class MainWindow : Window
         OverdriveOutputValue.Text = $"{OverdriveOutputSlider.Value:0}";
         NeuralStrengthValue.Text=$"{NeuralStrengthSlider.Value:0}%";
         AecDelayValue.Text=$"{AecDelaySlider.Value:0} ms";
+        AecStrengthValue.Text=$"{AecStrengthSlider.Value:0}%";
         NeuralControls.Visibility=NoiseModeBox.SelectedIndex==0?Visibility.Visible:Visibility.Collapsed;
         LegacyNoiseControls.Visibility=NoiseModeBox.SelectedIndex==0?Visibility.Collapsed:Visibility.Visible;
         session?.SetFilter(GetFilterSettings());
@@ -385,7 +387,8 @@ public partial class MainWindow : Window
         (float)GateThresholdSlider.Value, (int)GateHoldSlider.Value, (int)GateReleaseSlider.Value,
         DenoiseToggle.IsChecked == true, (float)NoiseFloorSlider.Value, (float)NoiseReductionSlider.Value,
         NoiseModeBox.SelectedIndex==0,(float)NeuralStrengthSlider.Value,AutomaticVoiceGateToggle.IsChecked==true,
-        AecToggle.IsChecked==true,(EchoReferenceBox.SelectedItem as AudioDevice)?.Id,(int)AecDelaySlider.Value);
+        AecToggle.IsChecked==true,(EchoReferenceBox.SelectedItem as AudioDevice)?.Id,(int)AecDelaySlider.Value,
+        (float)AecStrengthSlider.Value);
 
     private void ResetEq_Click(object sender, RoutedEventArgs e)
     {
@@ -559,6 +562,7 @@ public partial class MainWindow : Window
             DenoiseToggle.IsChecked=true;NoiseModeBox.SelectedIndex=0;NeuralStrengthSlider.Value=100;
             AutomaticVoiceGateToggle.IsChecked=true;GateToggle.IsChecked=false;AecToggle.IsChecked=true;
             AecDelaySlider.Value=0;
+            AecStrengthSlider.Value=100;
             var discordHeadphones=devices?.Outputs.FirstOrDefault(device=>device.CablePair is null && device.Name.Contains("MAONO AU-AM200",StringComparison.OrdinalIgnoreCase));
             if(discordHeadphones is not null)EchoReferenceBox.SelectedItem=discordHeadphones;
             NormalizerToggle.IsChecked=true;NormalizeSlider.Value=-9;MaxGainSlider.Value=12;

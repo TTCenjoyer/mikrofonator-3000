@@ -42,6 +42,7 @@ internal sealed class PlaybackReferenceBuffer
 
 internal sealed class EchoCancellationProcessor : IDisposable
 {
+    internal const int MaximumDelayMilliseconds = 1000;
     private readonly int rate,size;
     private readonly float[] dry,output,reference;
     private readonly short[] capturePcm,referencePcm,cleanPcm;
@@ -49,6 +50,7 @@ internal sealed class EchoCancellationProcessor : IDisposable
     private int position;
     private long frameTime;
     private bool failed;
+    private float strength = 1;
     internal string? Failure { get; private set; }
     internal EchoCancellationProcessor(int rate)
     {
@@ -64,7 +66,7 @@ internal sealed class EchoCancellationProcessor : IDisposable
             float sample=samples[i];samples[i]=output[position];dry[position]=sample;
             if(++position!=size)continue;
             position=0;
-            int available=playback?.Read(reference,rate,frameTime-(long)(Math.Clamp(settings.EchoDelayMs,0,250)*10000))??0;
+            int available=playback?.Read(reference,rate,frameTime-(long)(Math.Clamp(settings.EchoDelayMs,0,MaximumDelayMilliseconds)*10000))??0;
             if(!settings.EchoCancellationEnabled || playback is null || available<size/2 || failed)
             {dry.CopyTo(output,0);continue;}
             try
@@ -80,7 +82,15 @@ internal sealed class EchoCancellationProcessor : IDisposable
                     referencePcm[j]=(short)Math.Clamp(MathF.Round(reference[j]*32768),short.MinValue,short.MaxValue);
                 }
                 canceller.EchoCancel(capturePcm,referencePcm,cleanPcm);
-                for(int j=0;j<size;j++)output[j]=cleanPcm[j]/32768f;
+                // Subtract only the learned playback component. Inverting the whole
+                // playback stream would add unrelated computer audio to the mic.
+                float target = float.IsFinite(settings.EchoStrength) ? Math.Clamp(settings.EchoStrength / 100, 0, 1) : 1;
+                float smoothing = 1 - MathF.Exp(-1f / (rate * .02f));
+                for(int j=0;j<size;j++)
+                {
+                    strength += (target - strength) * smoothing;
+                    output[j] = dry[j] + (cleanPcm[j] / 32768f - dry[j]) * strength;
+                }
             }
             catch(Exception ex)
             {

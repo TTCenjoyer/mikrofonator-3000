@@ -6,7 +6,8 @@ internal sealed record NoiseSettings(bool GateEnabled = false, float GateThresho
     int GateHold = 120, int GateRelease = 150, bool DenoiseEnabled = false,
     float NoiseFloor = -48, float Reduction = 65,
     bool NeuralEnabled = true, float NeuralStrength = 100, bool AutomaticVoiceGate = false,
-    bool EchoCancellationEnabled = false, string? EchoReferenceDevice = null, int EchoDelayMs = 0);
+    bool EchoCancellationEnabled = false, string? EchoReferenceDevice = null, int EchoDelayMs = 0,
+    float EchoStrength = 100);
 
 internal sealed class NoiseProcessor : IDisposable
 {

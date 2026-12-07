@@ -5,7 +5,7 @@
   "Author": "Wojtek",
   "Description": "Sterowanie mikrofonem, presetami, filtrami i odsłuchem w Mikrofonatorze 3000. Wymaga aplikacji 1.19 lub nowszej.",
   "UUID": "pl.ttc.mikrofonator3000",
-  "Version": "1.0.0.0",
+  "Version": "1.0.1.0",
   "SDKVersion": 2,
   "CodePath": "bin/MikrofonatorStreamDeck.exe",
   "OS": [

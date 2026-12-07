@@ -1,6 +1,6 @@
 'use strict';
 let socket, uuid, action, settings={}, catalog={};
-const effects={Eq:'Korektor EQ',HighPass:'Górnoprzepustowy',LowPass:'Dolnoprzepustowy',Distortion:'Przester',Normalizer:'Normalizator',Compression:'Kompresor',Pitch:'Wysokość głosu',Preverb:'Preverb',Reverb:'Reverb',Echo:'Echo',Gate:'Bramka szumów',Denoise:'Redukcja szumów',Aec:'Usuwanie echa rozmówcy'};
+const effects={Eq:'Korektor EQ',HighPass:'Górnoprzepustowy',LowPass:'Dolnoprzepustowy',Distortion:'Przester',Normalizer:'Normalizator',Compression:'Kompresor',Pitch:'Wysokość głosu',Preverb:'Preverb',Reverb:'Reverb',Echo:'Echo',Gate:'Bramka szumów',Denoise:'Redukcja szumów',Aec:'Anty-echo — dźwięk komputera'};
 const presets={NormalUsage:'Normal usage',Reference:'Alastor',Clean:'Czysty',Studio:'Studio',Radio:'Telefon',Megaphone:'Megafon',Anonymous:'Anonim'};
 function send(event,payload){if(socket?.readyState===1)socket.send(JSON.stringify({event,context:uuid,...(event==='sendToPlugin'?{action}:{}),payload}));}
 function refresh(){send('sendToPlugin',{command:'catalog'});}
@@ -20,7 +20,7 @@ function render(){
  const type=action.split('.').pop();
  if(['microphone','monitor','effect'].includes(type))select('mode','Działanie',[['toggle','Przełącz'],['on','Włącz'],['off','Wyłącz']],'toggle');
  if(type==='preset')select('preset','Preset',(catalog.presets??Object.entries(presets).map(([id,name])=>({id,name}))).map(p=>[p.id,p.name]),'NormalUsage');
- if(['effect','filterpreset'].includes(type))select('effect','Filtr',Object.entries(effects).filter(([id])=>type!=='filterpreset'||id!=='Aec'),type==='effect'?'Reverb':'Eq');
+ if(['effect','filterpreset'].includes(type))select('effect','Filtr',Object.entries(effects),type==='effect'?'Reverb':'Eq');
  if(type==='filterpreset'){
   const items=catalog.filterPresets?.[settings.effect??'Eq']??[];
   select('filterPreset','Zapisany preset',[['','Wybierz preset…'],...items.map(p=>[p.id,p.name])],'');
