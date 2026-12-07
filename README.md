@@ -26,7 +26,7 @@ Program wymaga Windows x64. Źródła sterownika w katalogu `Driver` są prototy
 2. W Discordzie otwórz **Ustawienia użytkownika → Głos i wideo**. Jako urządzenie wejściowe wybierz **CABLE Output (VB-Audio Virtual Cable)**. Jako wyjście zostaw swoje słuchawki lub głośniki.
 3. Kliknij **Uruchom mikrofon** i użyj testu mikrofonu w Discordzie. Jeśli Discord tłumi mocno przetworzone efekty, wyłącz jego redukcję szumów. [Instrukcja testu mikrofonu](https://support.discord.com/hc/en-us/articles/360020641332-Mic-Testing) · [VB-CABLE](https://vb-audio.com/Cable/)
 
-Przetwarzanie działa lokalnie. Program zapamiętuje wybór urządzeń i ustawienia filtrów. Aplikacja otwiera się z filtrem **Czysty**. Preverb, Reverb i Echo włączasz w panelu efektów, a mikrofon uruchamiasz przyciskiem. Odsłuch również włączasz ręcznie.
+Przetwarzanie działa lokalnie. Program zapamiętuje wybór urządzeń i ustawienia filtrów. Aplikacja otwiera się z zapisanym presetem **Normal usage**, a jeśli nie ma takiego zapisu — z filtrem **Czysty**. Preverb, Reverb i Echo włączasz w panelu efektów, a mikrofon uruchamiasz przyciskiem. Odsłuch również włączasz ręcznie.
 
 ## Preverb, reverb i echo na żywo
 
@@ -156,3 +156,10 @@ Preset **Normal usage** zachowuje pełny zestaw efektów, ich przełączniki, sz
 Profil jest prywatnym plikiem `%LOCALAPPDATA%/FiltrMikrofonu/normal-usage.json`; konkretne ustawienia i identyfikatory urządzeń nie są dołączane do repozytorium. Wybór mikrofonu, głównego wyjścia i odsłuchu podczas uruchamiania pochodzi z ostatnich ustawień urządzeń. Wczytanie presetu w czasie pracy zmienia efekty; nie przełącza fizycznego mikrofonu ani głównego wyjścia. Sam wybór domyślnego presetu nie uruchamia transmisji mikrofonu.
 
 Dodatkowo zapis ustawień aplikacji zachowuje teraz przełączniki preverb i odsłuchu. Test trwałości profilu: `dotnet run --project Tests/PresetRegression/PresetRegression.csproj -c Release`.
+
+
+## Stream Deck (Windows, aplikacja 1.19+)
+
+Wtyczka **Mikrofonator 3000** dodaje przyciski do uruchamiania i zatrzymywania mikrofonu, wyboru głównych i zapisanych presetów filtrów, przełączania efektów i odsłuchu oraz regulacji głośności. Stan przycisków podąża za aplikacją. Załadowanie profilu lub ponowne połączenie nie zmienia stanu mikrofonu.
+
+Instrukcja, instalacja i budowanie: [StreamDeck/README.md](StreamDeck/README.md). Pakiet `.streamDeckPlugin` można pobrać z artefaktu **Mikrofonator-StreamDeck** w Windows Actions. Po aktualizacji zamknij starszą aplikację i uruchom 1.19; wtyczka wymaga jej lokalnego interfejsu sterowania.

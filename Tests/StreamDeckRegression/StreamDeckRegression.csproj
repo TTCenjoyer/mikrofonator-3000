@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><StartupObject>Regression</StartupObject></PropertyGroup>
+  <ItemGroup><Compile Include="../../RemoteControlServer.cs" Link="RemoteControlServer.cs" />
+    <Compile Include="../../StreamDeck/Plugin/Program.cs" Link="Plugin.cs" /></ItemGroup>
+</Project>

@@ -85,6 +85,7 @@ public partial class MainWindow : Window
         RefreshEffect();
         UpdateControls();
         meterTimer.Start();
+        StartRemoteControl();
     }
 
     private void LoadEffectSettings(Preferences saved)
@@ -572,6 +573,9 @@ public partial class MainWindow : Window
     private bool IsCableLoop => Microphone?.CablePair is string pair && pair == Output?.CablePair;
 
     private async void Start_Click(object sender, RoutedEventArgs e)
+        => await ToggleMicrophoneAsync();
+
+    private async Task ToggleMicrophoneAsync()
     {
         if(recovering && !closing)
         {
@@ -797,6 +801,7 @@ public partial class MainWindow : Window
         if (closing)
             return;
         closing = true;
+        remoteControl?.Dispose();
         microphoneRequested=false;recoveryCancellation?.Cancel();
         AudioDiagnostics.Write("Window closing");
         meterTimer.Stop();

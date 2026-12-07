@@ -1,0 +1,179 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "Mikrofonator 3000",
+  "Category": "Mikrofonator 3000",
+  "Author": "Wojtek",
+  "Description": "Sterowanie mikrofonem, presetami, filtrami i odsłuchem w Mikrofonatorze 3000. Wymaga aplikacji 1.19 lub nowszej.",
+  "UUID": "pl.ttc.mikrofonator3000",
+  "Version": "1.0.0.0",
+  "SDKVersion": 2,
+  "CodePath": "bin/MikrofonatorStreamDeck.exe",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "Icon": "plugin",
+  "CategoryIcon": "category",
+  "PropertyInspectorPath": "inspector.html",
+  "Actions": [
+    {
+      "UUID": "pl.ttc.mikrofonator3000.microphone",
+      "Name": "Mikrofon — włącz / wyłącz",
+      "Icon": "images/microphone",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "images/microphone",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        },
+        {
+          "Image": "images/microphone-on",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ]
+    },
+    {
+      "UUID": "pl.ttc.mikrofonator3000.preset",
+      "Name": "Wczytaj preset",
+      "Icon": "images/preset",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "images/preset",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        },
+        {
+          "Image": "images/preset-on",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ]
+    },
+    {
+      "UUID": "pl.ttc.mikrofonator3000.effect",
+      "Name": "Filtr — włącz / wyłącz",
+      "Icon": "images/effect",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "images/effect",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        },
+        {
+          "Image": "images/effect-on",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ]
+    },
+    {
+      "UUID": "pl.ttc.mikrofonator3000.filterpreset",
+      "Name": "Preset pojedynczego filtra",
+      "Icon": "images/filterpreset",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "images/filterpreset",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        },
+        {
+          "Image": "images/filterpreset-on",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ]
+    },
+    {
+      "UUID": "pl.ttc.mikrofonator3000.monitor",
+      "Name": "Odsłuch — włącz / wyłącz",
+      "Icon": "images/monitor",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "images/monitor",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        },
+        {
+          "Image": "images/monitor-on",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ]
+    },
+    {
+      "UUID": "pl.ttc.mikrofonator3000.gain",
+      "Name": "Zmień głośność",
+      "Icon": "images/gain",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "images/gain",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        },
+        {
+          "Image": "images/gain-on",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ]
+    },
+    {
+      "UUID": "pl.ttc.mikrofonator3000.show",
+      "Name": "Pokaż aplikację",
+      "Icon": "images/show",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "images/show",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        },
+        {
+          "Image": "images/show-on",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ]
+    }
+  ]
+}
